@@ -1,43 +1,44 @@
 export const site = {
   name: "Abhijit Kadalli",
-  role: "R&D engineer — real-time BCI systems",
+  role: "Research and development engineer, real-time BCI systems",
+  title: "Abhijit Kadalli, Neuro AI / BCI engineer",
   location: "Bangalore, India",
   email: "abhijitkadalli14@gmail.com",
   github: "https://github.com/Abhijit-Kadalli",
   linkedin: "https://linkedin.com/in/abhijitkadalli",
   url: "https://abhijit-kadalli.github.io/cv/",
   summary:
-    "R&D engineer with 3 years building real-time BCI systems: live EEG acquisition, signal processing and artifact correction, multimodal sensor synchronization, and machine learning on noisy neural time-series. Previously researched spiking neural networks for low-power biosignal classification at Fraunhofer.",
+    "I am a research and development engineer. I have spent 3 years building real-time BCI systems: live EEG acquisition, signal processing and artifact correction, multimodal sensor synchronization, and machine learning on noisy neural time series. At Fraunhofer I researched spiking neural networks for low-power biosignal classification.",
   availability:
-    "Open to Neuro AI / BCI consulting and contract work, remote full-time Neuro AI and EEG engineering roles, and global BCI / ML roles, including relocation.",
+    "I am open to Neuro AI and BCI consulting and contract work, remote full-time Neuro AI and EEG engineering roles, and global BCI and machine learning roles. I can relocate.",
 } as const;
 
 export const experience = [
   {
     title: "Researcher, Data and Computational Neuroscience",
     org: "Dognosis Private Limited",
-    dates: "Jul. 2024 – Present",
+    dates: "Jul. 2024 to Present",
     location: "Bangalore, India",
     bullets: [
-      "Designed and deployed real-time signal processing pipelines for live canine EEG: bandpass filtering, artifact rejection, and temporal feature extraction (Hjorth parameters, sample entropy).",
-      "Built a real-time artifact correction pipeline removing transient sensor artifacts using spatiotemporal embeddings from raw EEG sensors.",
-      "Developed a real-time EEG cleaning procedure similar to GEDAI (Generalized Eigenvalue De-Artifacting Instrument) for our canine EEG data.",
-      "Trained attention models for behavior-change detection with 90% recall; deployed for a Singapore HatchX grant (USD 75k) and a Singapore Government contract.",
-      "Trained a JEPA model inspired by the FERAL video-to-behavior framework on a respiration dataset, reaching 0.85 AUC on the internal dataset.",
-      "Set up MLflow and GitLab CI so every training run executed through GitLab runners, with every model, metric, and code change tracked.",
-      "Engineered NTP-based synchronization across multimodal streams (EEG, sniff triggers, olfactory stimulus events, vision), improving temporal alignment and fusion of behavioral and physiological data.",
-      "Designed a report-generation pipeline fusing canine sensor signals (IR, vision, EEG, respiration) with patient electronic health records in a Bayesian framework to produce risk scores, with QC steps for data validation.",
-      "Built a desktop EEG acquisition and live-visualization tool with modular experimental paradigms, streaming architecture, and backend storage APIs.",
+      "I designed and deployed real-time signal processing pipelines for live canine EEG. The pipelines run bandpass filtering, artifact rejection, and temporal feature extraction of Hjorth parameters and sample entropy.",
+      "I built a real-time artifact correction pipeline that removes transient sensor artifacts. The pipeline uses spatiotemporal embeddings from raw EEG sensors.",
+      "I developed a real-time EEG cleaning procedure for our canine EEG data. The procedure is similar to GEDAI, the Generalized Eigenvalue De-Artifacting Instrument.",
+      "I trained attention models for behavior-change detection. The models reached 90% recall. The models were deployed for a Singapore HatchX grant of USD 75k and a Singapore Government contract.",
+      "I trained a JEPA model on a respiration dataset. The model follows the FERAL video-to-behavior framework. It reached 0.85 area under the curve on the internal dataset.",
+      "I set up MLflow and GitLab CI. Every training run executed through GitLab runners. MLflow and GitLab CI tracked every model, metric, and code change.",
+      "I built Network Time Protocol synchronization across multimodal streams: EEG, sniff triggers, olfactory stimulus events, and vision. The synchronization improved temporal alignment. It also improved the combination of behavioral and physiological data.",
+      "I designed a report-generation pipeline. The pipeline combines canine sensor signals from infrared, vision, EEG, and respiration with patient electronic health records. It uses a Bayesian framework to produce risk scores. Quality control steps validate the data.",
+      "I built a desktop EEG acquisition and live visualization tool. The tool has modular experimental paradigms, a streaming architecture, and backend storage APIs.",
     ],
     tags: ["EEG", "Artifact correction", "NTP sync", "Attention models", "JEPA", "MLflow"],
   },
   {
-    title: "Spiking Neural Networks Research",
+    title: "Spiking neural networks research",
     org: "Fraunhofer-Gesellschaft",
-    dates: "Sep. 2023 – Apr. 2024",
+    dates: "Sep. 2023 to Apr. 2024",
     location: "Germany",
     bullets: [
-      "Researched and implemented spiking neural networks as a low-power alternative to traditional neural networks for ECG classification on custom hardware.",
+      "I researched and implemented spiking neural networks for ECG classification on custom hardware. The networks are a low-power alternative to traditional neural networks.",
     ],
     tags: ["SNN", "ECG", "Low-power hardware"],
   },
@@ -46,14 +47,14 @@ export const experience = [
 export const earlierExperience = [
   {
     title: "Freelance deep-learning consultant",
-    dates: "Aug. 2023 – May 2024",
+    dates: "Aug. 2023 to May 2024",
     detail:
-      "Homography, image registration, image quality assessment, and anomaly detection methods for various clients.",
+      "I delivered methods for homography, image registration, image quality assessment, and anomaly detection for clients.",
   },
   {
     title: "Data Scientist Intern, Reliance Jio Infocomm",
-    dates: "Dec. 2022 – Feb. 2023",
-    detail: "Video analytics with YOLO for object detection and classification.",
+    dates: "Dec. 2022 to Feb. 2023",
+    detail: "I built YOLO models for video analytics object detection and classification.",
   },
 ] as const;
 
@@ -63,41 +64,41 @@ export const projects = [
     href: "https://github.com/Abhijit-Kadalli/Alethia",
     language: "Swift",
     description:
-      "Fully local macOS ambient conversation capture and speak-to-type dictation with speaker diarization and an on-device knowledge base.",
+      "Alethia captures ambient conversations and provides speak-to-type dictation on macOS. It runs on the local machine. It diarizes speakers and stores an on-device knowledge base.",
   },
   {
     name: "fastchat",
     href: "https://github.com/Abhijit-Kadalli/fastchat",
     language: "Rust",
     description:
-      "Keyboard-centric native Rust terminal UI for local AI backends (Ollama, LM Studio, TabbyAPI).",
+      "fastchat is a native Rust terminal user interface for local AI backends: Ollama, LM Studio, and TabbyAPI. Users drive it from the keyboard.",
   },
   {
     name: "ntfy2lsl",
     href: "https://github.com/Abhijit-Kadalli/ntfy2lsl",
     language: "Rust",
     description:
-      "Lab Streaming Layer integration tool that subscribes to an ntfy.sh channel and forwards notifications as an LSL stream.",
+      "ntfy2lsl subscribes to an ntfy.sh channel and forwards notifications as a Lab Streaming Layer stream.",
   },
   {
-    name: "Neuromorphic Classification for ECG",
+    name: "Neuromorphic classification for ECG",
     href: "https://github.com/Abhijit-Kadalli/Neuromorphic-Classification-For-ECG",
     language: "Python",
     description:
-      "Notebooks for CNN and spiking neural network experiments on ECG classification.",
+      "This repository holds notebooks for convolutional neural network and spiking neural network experiments on ECG classification.",
   },
   {
     name: "snn-grokking",
     href: "https://github.com/Abhijit-Kadalli/snn-grokking",
     language: "Python",
     description:
-      "Spiking neural network experiments comparing an MLP and an SNN on modular-addition grokking.",
+      "These experiments compare a multilayer perceptron and a spiking neural network on modular-addition grokking.",
   },
 ] as const;
 
 export const skills = [
   {
-    label: "Signal Processing",
+    label: "Signal processing",
     items: [
       "EEG processing",
       "Artifact correction",
@@ -108,7 +109,7 @@ export const skills = [
     ],
   },
   {
-    label: "Machine Learning",
+    label: "Machine learning",
     items: [
       "PyTorch",
       "TensorFlow",
@@ -142,7 +143,7 @@ export const skills = [
 export const education = {
   school: "National Institute of Technology, Goa",
   credential: "B.Tech. in Electrical and Electronics",
-  dates: "Jun. 2020 – May 2024",
+  dates: "Jun. 2020 to May 2024",
   detail: "CGPA 8.21",
   location: "Cuncolim, Goa",
 } as const;
@@ -151,7 +152,7 @@ export const recognition = {
   title: "Runner-up, Goa Police Hackathon",
   year: "2022",
   detail:
-    "Facial-recognition web app with Django/FastAPI/MongoDB backend.",
+    "I built a facial-recognition web app with a Django, FastAPI, and MongoDB backend.",
 } as const;
 
 export const nav = [
