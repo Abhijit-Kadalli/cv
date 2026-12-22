@@ -1,39 +1,53 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { useState } from 'react';
-import DarkModeToggle from './DarkModeToggle';
+import Link from "next/link";
+import { useState } from "react";
+import { nav, site } from "@/lib/content";
+import ThemeToggle from "./ThemeToggle";
+
+function sectionId(href: string) {
+  return href.replace("/#", "#");
+}
 
 export default function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   return (
     <header className="site-header">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <nav className="nav" aria-label="Primary">
-        <Link href="/" className="brand">Abhijit Kadalli</Link>
+        <Link href="/" className="brand">
+          <span className="brand-mark" aria-hidden="true">
+            AK
+          </span>
+          <span className="brand-name">{site.name}</span>
+        </Link>
 
         <div className="nav-right">
-          <ul className={`nav-list ${mobileMenuOpen ? 'nav-list-open' : ''}`}>
-            <li><Link href="/#about" onClick={() => setMobileMenuOpen(false)}>About</Link></li>
-            <li><Link href="/#experience" onClick={() => setMobileMenuOpen(false)}>Experience</Link></li>
-            <li><Link href="/#projects" onClick={() => setMobileMenuOpen(false)}>Projects</Link></li>
-            <li><Link href="/#skills" onClick={() => setMobileMenuOpen(false)}>Skills</Link></li>
-            <li><Link href="/#contact" onClick={() => setMobileMenuOpen(false)}>Contact</Link></li>
+          <ul className={`nav-list ${open ? "is-open" : ""}`}>
+            {nav.map((item) => (
+              <li key={item.href}>
+                <a href={sectionId(item.href)} onClick={() => setOpen(false)}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
           </ul>
 
-          <DarkModeToggle />
+          <ThemeToggle />
 
           <button
-            className="mobile-menu-toggle"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-            aria-expanded={mobileMenuOpen}
+            type="button"
+            className="menu-toggle"
+            onClick={() => setOpen((value) => !value)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
           >
-            <span className={`hamburger ${mobileMenuOpen ? 'hamburger-open' : ''}`}>
-              <span></span>
-              <span></span>
-              <span></span>
-            </span>
+            <span />
+            <span />
+            <span />
           </button>
         </div>
       </nav>

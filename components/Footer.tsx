@@ -1,23 +1,19 @@
-'use client';
-
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { site } from "@/lib/content";
 
 export default function Footer() {
-  const [year, setYear] = useState('');
-
-  useEffect(() => {
-    setYear(new Date().getFullYear().toString());
-  }, []);
+  const year = new Date().getFullYear();
 
   return (
     <footer className="site-footer">
-      <div className="container footer-inner">
-        <span>© {year} Abhijit Kadalli</span>
-        <div className="footer-links">
-          <Link href="/">Website</Link>
-          <Link href="/#contact">Contact</Link>
-        </div>
+      <div className="wrap footer-inner">
+        <p>
+          © {year} {site.name}
+        </p>
+        <p className="footer-meta">
+          {site.location}
+          <span aria-hidden="true"> · </span>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
       </div>
     </footer>
   );

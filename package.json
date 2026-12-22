@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && touch out/.nojekyll",
+    "build": "next build && touch out/.nojekyll && rm -rf docs && cp -R out docs",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
     "deploy": "npm run build && git add out && git commit -m 'Deploy to GitHub Pages' && git subtree push --prefix out origin gh-pages"
   },
   "dependencies": {
