@@ -14,7 +14,7 @@ export default function Home() {
       <section className="hero" aria-label="Introduction">
         <div className="wrap hero-grid">
           <div>
-            <p className="kicker">Neuro AI / BCI · Machine learning R&D</p>
+            <p className="kicker">Neuro AI / BCI · Machine learning research</p>
             <h1>{site.name}</h1>
             <p className="hero-role">{site.role}</p>
             <p className="hero-summary">{site.summary}</p>

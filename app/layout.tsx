@@ -26,17 +26,17 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: `${site.name} — Neuro AI / BCI engineer`,
+  title: site.title,
   description: site.summary,
   openGraph: {
-    title: `${site.name} — Neuro AI / BCI engineer`,
+    title: site.title,
     description: site.summary,
     type: "website",
     url: site.url,
   },
   twitter: {
     card: "summary",
-    title: `${site.name} — Neuro AI / BCI engineer`,
+    title: site.title,
     description: site.summary,
   },
 };
