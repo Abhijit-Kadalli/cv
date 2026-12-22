@@ -1,212 +1,212 @@
-import Card, { CardHeader, CardMeta, CardTags } from "@/components/Card";
-import ScrollReveal from "@/components/ScrollReveal";
+import {
+  earlierExperience,
+  education,
+  experience,
+  projects,
+  recognition,
+  site,
+  skills,
+} from "@/lib/content";
 
 export default function Home() {
   return (
-    <main id="home">
-      {/* Hero Section */}
-      <section className="hero" aria-label="Intro">
-        <div className="container">
-          <div className="hero-text">
-            <h1 className="hero-title">Abhijit Kadalli</h1>
-            <p className="hero-subtitle">Researcher — Data and Computational Neuroscience</p>
-            <p className="hero-summary">
-              I design real-time EEG/signal processing pipelines, synchronize multimodal data streams, and build interpretable ML systems for behavior understanding.
-            </p>
-            <div className="cta">
-              <a href="mailto:abhijitkadalli14@gmail.com" className="btn primary">Email</a>
-              <a href="https://github.com/Abhijit-Kadalli" className="btn" rel="me">GitHub</a>
-              <a href="https://linkedin.com/in/abhijitkadalli/" className="btn" rel="me">LinkedIn</a>
+    <main id="main">
+      <section className="hero" aria-label="Introduction">
+        <div className="wrap hero-grid">
+          <div>
+            <p className="kicker">Neuro AI / BCI · Machine learning R&D</p>
+            <h1>{site.name}</h1>
+            <p className="hero-role">{site.role}</p>
+            <p className="hero-summary">{site.summary}</p>
+            <div className="hero-actions">
+              <a className="btn btn-primary" href={`mailto:${site.email}`}>
+                Email
+              </a>
+              <a className="btn" href={site.github} rel="me">
+                GitHub
+              </a>
+              <a className="btn" href={site.linkedin} rel="me">
+                LinkedIn
+              </a>
             </div>
+          </div>
+          <aside className="hero-aside" aria-label="Contact details">
+            <dl>
+              <div>
+                <dt>Based in</dt>
+                <dd>{site.location}</dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${site.email}`}>{site.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>GitHub</dt>
+                <dd>
+                  <a href={site.github}>Abhijit-Kadalli</a>
+                </dd>
+              </div>
+              <div>
+                <dt>LinkedIn</dt>
+                <dd>
+                  <a href={site.linkedin}>abhijitkadalli</a>
+                </dd>
+              </div>
+              <div className="print-only">
+                <dt>Phone</dt>
+                <dd>+91 9049775722</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section id="experience" className="section">
+        <div className="wrap">
+          <header className="section-head">
+            <p className="kicker">01</p>
+            <h2>Experience</h2>
+          </header>
+
+          <ol className="timeline">
+            {experience.map((role) => (
+              <li key={role.title} className="timeline-item">
+                <div className="timeline-meta">
+                  <p className="mono">{role.dates}</p>
+                  <p className="muted">{role.location}</p>
+                </div>
+                <div className="timeline-body">
+                  <h3>{role.title}</h3>
+                  <p className="org">{role.org}</p>
+                  <ul>
+                    {role.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                  <p className="tags">
+                    {role.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div className="earlier">
+            <h3>Earlier experience</h3>
+            <ul>
+              {earlierExperience.map((item) => (
+                <li key={item.title}>
+                  <div>
+                    <p className="earlier-title">{item.title}</p>
+                    <p className="muted">{item.detail}</p>
+                  </div>
+                  <p className="mono">{item.dates}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* About Section */}
-      <ScrollReveal>
-        <section id="about" className="section">
-          <div className="container">
-            <h2>About</h2>
-            <p>
-              I work at the intersection of neuroscience and machine learning. Recently, I have
-              built real-time EEG processing and visualization tools, synchronized data across EEG,
-              olfactory and vision streams using LSL, and explored interpretable models including
-              LSTM to explain behavior. I also work on signal processing, machine learning projects and
-              love applied mathematics. Currently, Learning more about Reiminnian Geometry and its applications.
-            </p>
-          </div>
-        </section>
-      </ScrollReveal>
+      <section id="work" className="section">
+        <div className="wrap">
+          <header className="section-head">
+            <p className="kicker">02</p>
+            <h2>Selected work</h2>
+          </header>
+          <ul className="project-list">
+            {projects.map((project) => (
+              <li key={project.href}>
+                <a href={project.href} className="project-row">
+                  <div>
+                    <h3>{project.name}</h3>
+                    <p>{project.description}</p>
+                  </div>
+                  <p className="mono project-lang">{project.language}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      {/* Experience Section */}
-      <ScrollReveal delay={100}>
-        <section id="experience" className="section">
-          <div className="container">
-            <h2>Experience</h2>
-            <div className="cards">
-            <Card>
-              <CardHeader>
-                <h3>Researcher, Data and Computational Neuroscience</h3>
-                <CardMeta>Dognosis Private Limited • Bangalore, India • Jul 2024 — Present</CardMeta>
-              </CardHeader>
-              <ul>
-                <li>Designed and deployed real-time EEG pipelines: bandpass filtering, artifact rejection, temporal feature extraction (eg. Hjorth parameters, sample entropy)</li>
-                <li>Built LSTM models hitting ~90% recall on behavior change.</li>
-                <li>Engineered multimodal synchronization (EEG, sniff triggers, olfactory events, vision) via LSL for precise temporal alignment.</li>
-                <li>Created a desktop EEG acquisition and visualization tool with modular paradigms and storage APIs.</li>
-              </ul>
-              <CardTags tags="EEG • Real-time • LSL • MLflow • Python • React-TSX • Django" />
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <h3>Spiking Neural Networks Research</h3>
-                <CardMeta>Fraunhofer-Gesellschaft • Germany • Sep 2023 — Apr 2024</CardMeta>
-              </CardHeader>
-              <ul>
-                <li>Explored SNNs for low-power ECG classification on custom hardware.</li>
-              </ul>
-              <CardTags tags="SNN • Microprocessors • Python" />
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <h3>Freelance Deep Learning Consultant</h3>
-                <CardMeta>Remote • Aug 2023 — May 2024</CardMeta>
-              </CardHeader>
-              <ul>
-                <li>Delivered methods for homography, image registration, image quality assessment, and anomaly detection.</li>
-              </ul>
-              <CardTags tags="Computer Vision • LLM • Vector DBs • Python" />
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <h3>Data Scientist Intern</h3>
-                <CardMeta>Reliance Jio (JSFM – Video Analytics) • Mumbai, India • Dec 2022 — Feb 2023</CardMeta>
-              </CardHeader>
-              <ul>
-                <li>Built YOLO-based object detection and classification for video analytics.</li>
-                <li>Wrote augmentation and adaptive tiling pipelines (imgaug) to boost performance.</li>
-              </ul>
-              <CardTags tags="YOLO • OpenCV • Python • CV" />
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <h3>Runner-up, Goa Police Hackathon</h3>
-                <CardMeta>Goa Police • GEC Campus, Ponda • Sep 2022</CardMeta>
-              </CardHeader>
-              <ul>
-                <li>Built a facial recognition web app and backend (Django, FastAPI, MongoDB) for rapid search.</li>
-              </ul>
-              <CardTags tags="Django • FastAPI • MongoDB • ML" />
-            </Card>
+      <section id="skills" className="section">
+        <div className="wrap">
+          <header className="section-head">
+            <p className="kicker">03</p>
+            <h2>Technical skills</h2>
+          </header>
+          <div className="skills">
+            {skills.map((group) => (
+              <div key={group.label} className="skill-group">
+                <h3>{group.label}</h3>
+                <p>{group.items.join(" · ")}</p>
+              </div>
+            ))}
           </div>
         </div>
-        </section>
-      </ScrollReveal>
+      </section>
 
-      {/* Projects Section */}
-      <ScrollReveal delay={100}>
-        <section id="projects" className="section">
-          <div className="container">
-            <h2>Projects</h2>
-            <div className="cards">
-            <Card>
-              <CardHeader>
-                <h3>Auto Rapper</h3>
-                <CardMeta>Feb 2024 • Python, DSP, WSOLA</CardMeta>
-              </CardHeader>
-              <p>Converts speech to rap by aligning phonemes and syllables to rhythm using recognition, syllabification, and time-scale modification.</p>
-            </Card>
-
-            <Card href="https://github.com/BitNaysh/FitNaysh">
-              <CardHeader>
-                <h3><a href="https://github.com/BitNaysh/FitNaysh">Fitness App</a></h3>
-                <CardMeta>Mar 2023 • Python, OpenCV, Mediapipe, Django</CardMeta>
-              </CardHeader>
-              <p>Real-time form analysis for exercises (curls, squats, deadlifts). Video streaming via Django StreamingHttpResponse.</p>
-            </Card>
-
-            <Card href="https://github.com/Abhijit-Kadalli/Exploiting-Retention">
-              <CardHeader>
-                <h3><a href="https://github.com/Abhijit-Kadalli/Exploiting-Retention">Exploiting-Retention</a></h3>
-                <CardMeta>GitHub • Python</CardMeta>
-              </CardHeader>
-              <p>AI voiceover reads top Reddit content over slow engaging background video to leverage retention patterns.</p>
-            </Card>
-
-            <Card href="https://github.com/Abhijit-Kadalli/Solving-Non-Linear-Equations">
-              <CardHeader>
-                <h3><a href="https://github.com/Abhijit-Kadalli/Solving-Non-Linear-Equations">Solving-Non-Linear-Equations</a></h3>
-                <CardMeta>GitHub • Python</CardMeta>
-              </CardHeader>
-              <p>Implementations for solving non-linear equations; numeric methods and examples.</p>
-            </Card>
-
-            <Card href="https://github.com/Abhijit-Kadalli/Neuromorphic-Classification-For-ECG">
-              <CardHeader>
-                <h3><a href="https://github.com/Abhijit-Kadalli/Neuromorphic-Classification-For-ECG">Neuromorphic-Classification-For-ECG</a></h3>
-                <CardMeta>GitHub • Jupyter Notebook</CardMeta>
-              </CardHeader>
-              <p>SNN-based ECG classification experiments on neuromorphic-inspired pipelines.</p>
-            </Card>
-
-            <Card href="https://github.com/Abhijit-Kadalli/One-Class-SVM-Hyperparam-GridSearch">
-              <CardHeader>
-                <h3><a href="https://github.com/Abhijit-Kadalli/One-Class-SVM-Hyperparam-GridSearch">One-Class-SVM-Hyperparam-GridSearch</a></h3>
-                <CardMeta>GitHub • Python</CardMeta>
-              </CardHeader>
-              <p>Hyperparameter tuning and training of a One-Class SVM for anomaly detection.</p>
-            </Card>
-
-            <Card href="https://github.com/Abhijit-Kadalli/hf-v2-inference-service">
-              <CardHeader>
-                <h3><a href="https://github.com/Abhijit-Kadalli/hf-v2-inference-service">hf-v2-inference-service</a></h3>
-                <CardMeta>GitHub • Python, FastAPI</CardMeta>
-              </CardHeader>
-              <p>FastAPI proxy for Hugging Face models on Truefoundry; standardizes requests and responses.</p>
-            </Card>
+      <section id="education" className="section">
+        <div className="wrap split">
+          <div>
+            <header className="section-head">
+              <p className="kicker">04</p>
+              <h2>Education</h2>
+            </header>
+            <article className="plain-block">
+              <p className="mono">{education.dates}</p>
+              <h3>{education.school}</h3>
+              <p>
+                {education.credential}
+                <span className="muted">
+                  {" "}
+                  · {education.detail} · {education.location}
+                </span>
+              </p>
+            </article>
+          </div>
+          <div>
+            <header className="section-head">
+              <p className="kicker">05</p>
+              <h2>Recognition</h2>
+            </header>
+            <article className="plain-block">
+              <p className="mono">{recognition.year}</p>
+              <h3>{recognition.title}</h3>
+              <p className="muted">{recognition.detail}</p>
+            </article>
           </div>
         </div>
-        </section>
-      </ScrollReveal>
+      </section>
 
-      {/* Skills Section */}
-      <ScrollReveal delay={100}>
-        <section id="skills" className="section">
-          <div className="container">
-            <h2>Skills</h2>
-            <div className="skills-grid">
-            <div>
-              <h3>Languages</h3>
-              <p>Python, C/C++, Rust(Learning), Typescript, JavaScript, HTML/CSS, GDscript, C# (Unity)</p>
-            </div>
-            <div>
-              <h3>Frameworks</h3>
-              <p>Django, FastAPI, MongoDB, TensorFlow, PyTorch, LangChain, ChromaDB, snnTorch, Git, Docker</p>
-            </div>
-          </div>
-        </div>
-        </section>
-      </ScrollReveal>
-
-      {/* Contact Section */}
-      <ScrollReveal delay={100}>
-        <section id="contact" className="section">
-          <div className="container">
+      <section id="contact" className="section section-contact">
+        <div className="wrap">
+          <header className="section-head">
+            <p className="kicker">06</p>
             <h2>Contact</h2>
-            <p>Open to collaboration and research-driven projects.</p>
-            <ul className="contact-list">
-              <li><a href="mailto:abhijitkadalli14@gmail.com">abhijitkadalli14@gmail.com</a></li>
-              <li><a href="https://www.linkedin.com/in/abhijitkadalli/">LinkedIn</a></li>
-              <li><a href="https://github.com/Abhijit-Kadalli">GitHub</a></li>
-              <li><a href="https://twitter.com/kadalli_">Twitter</a></li>
-            </ul>
-          </div>
-        </section>
-      </ScrollReveal>
+          </header>
+          <p className="contact-lead">{site.availability}</p>
+          <ul className="contact-list">
+            <li>
+              <span className="mono">Email</span>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </li>
+            <li>
+              <span className="mono">GitHub</span>
+              <a href={site.github}>github.com/Abhijit-Kadalli</a>
+            </li>
+            <li>
+              <span className="mono">LinkedIn</span>
+              <a href={site.linkedin}>linkedin.com/in/abhijitkadalli</a>
+            </li>
+          </ul>
+        </div>
+      </section>
     </main>
   );
 }
